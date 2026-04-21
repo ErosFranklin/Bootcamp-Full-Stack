@@ -3,13 +3,12 @@
   "compilerOptions": {
     // File Layout
     "outDir": "./dist",
-    "rootDir": "./src",
 
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "commonjs",
+    "module": "NodeNext",
     "target": "es2020",
-    //"moduleResolution": "NodeNext",
+    "moduleResolution": "NodeNext",
     "types": ["node"],
 
     // Other Outputs
@@ -30,12 +29,11 @@
 
     // Recommended Options
     "strict": true,
-    //"jsx": "react-jsx",
-    //"verbatimModuleSyntax": true,
+    "jsx": "react-jsx",
+    "verbatimModuleSyntax": true,
     //"isolatedModules": true,
     //"noUncheckedSideEffectImports": true,
     //"moduleDetection": "force",
     "skipLibCheck": true,
-  },
-  "include": ["src"]
+  }
 }

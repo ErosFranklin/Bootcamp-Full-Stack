@@ -206,3 +206,117 @@ describe('MovieService',() => {
         await expect(movieService.findMovieById(''))
             .rejects.toThrow(BadRequestException)
     })
+
+    it('should update a movie', async ()=>{
+        const existingMovie = {
+            id: 'movie-1', 
+            title: 'Movie 1', 
+            releaseYear: 2021, 
+            genre: 'Action', 
+            directorId: 'director-id', 
+            description: ''
+        }
+        const updatedMovie = {
+            id: 'movie-1', 
+            title: 'Movie 1.1', 
+            releaseYear: 2021, 
+            genre: 'Action', 
+            directorId: 'director-id', 
+            description: ''
+
+        }
+        const existingDirector = {
+            id: 'eros-id', 
+            name: 'eros' 
+        }
+        directorRepositoryMock.findDirectorById.mockResolvedValue(existingDirector)
+        movieRepositoryMock.findMovieById.mockResolvedValue(existingMovie)
+        movieRepositoryMock.findByTitleYearAndDirector.mockResolvedValue(null)
+        movieRepositoryMock.updateMovie.mockResolvedValue(updatedMovie)
+
+        const result = await movieService.updateMovie(
+            updatedMovie.id,
+            updatedMovie.title,
+            updatedMovie.description,
+            updatedMovie.releaseYear,
+            updatedMovie.genre,
+            updatedMovie.directorId
+        )
+        expect(result).toEqual(updatedMovie)
+    })
+
+    it('should throw NotFoundException if movie does not exist on update', async () => {
+        const updatedMovie = {
+            id: '111', 
+            title: 'Movie 1.1', 
+            releaseYear: 2021, 
+            genre: 'Action', 
+            directorId: 'director-id', 
+            description: ''
+        }
+        movieRepositoryMock.findMovieById.mockResolvedValue(null)
+        await expect(movieService.updateMovie(
+            updatedMovie.id,
+            updatedMovie.title,
+            updatedMovie.description,
+            updatedMovie.releaseYear,
+            updatedMovie.genre,
+            updatedMovie.directorId
+        )).rejects.toThrow(NotFoundException)
+    })
+
+    it('should throw NotFoundException if director does not exist on update', async () => {
+        directorRepositoryMock.findDirectorById.mockResolvedValue(null)
+        const existingMovie = {
+            id: 'movie-1', 
+            title: 'Movie 1', 
+            releaseYear: 2021, 
+            genre: 'Action', 
+            directorId: 'director-id', 
+            description: ''
+        }
+        movieRepositoryMock.findMovieById.mockResolvedValue(existingMovie)
+        await expect(movieService.updateMovie(
+            existingMovie.id,
+            existingMovie.title,
+            existingMovie.description,
+            existingMovie.releaseYear,
+            existingMovie.genre,
+            'invalid-director-id'
+        )).rejects.toThrow(NotFoundException)
+    })
+
+    it('should throw ConflictException if movie with same title, releaseYear and directorId already exists on update', async () => {
+        const existingMovie = {
+            id: 'movie-1',
+            title: 'Movie 1', 
+            releaseYear: 2021, 
+            genre: 'Action', 
+            directorId: 'director-id', 
+            description: ''
+        }
+        const existingMovie2 = {
+            id: 'movie-2',
+            title: 'Movie 2', 
+            releaseYear: 2021, 
+            genre: 'Action', 
+            directorId: 'director-id', 
+            description: ''
+        }
+        const existingDirector = {
+            id: 'eros-id', 
+            name: 'eros' 
+        }
+        directorRepositoryMock.findDirectorById.mockResolvedValue(existingDirector)
+        movieRepositoryMock.findMovieById.mockResolvedValue(existingMovie)
+        movieRepositoryMock.findByTitleYearAndDirector.mockResolvedValue(existingMovie2)
+        await expect(movieService.updateMovie(
+            existingMovie.id,
+            existingMovie.title,
+            existingMovie.description,
+            existingMovie.releaseYear,
+            existingMovie.genre,
+            existingMovie.directorId
+        )).rejects.toThrow(ConflictException)
+    })
+

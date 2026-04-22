@@ -48,3 +48,22 @@ export default class MovieService{
         return movie
     }
 
+    async updateMovie(id:string, title:string, description:string, releaseYear:number, genre:string, directorId:string){
+        if(!id || !id.trim()){
+            throw new BadRequestException('Movie ID is required')
+        }
+        const movie = await this.movieRepository.findMovieById(id)
+        if(!movie){
+            throw new NotFoundException('Movie not found')
+        }
+        const director = await this.directorRepository.findDirectorById(directorId)
+        if(!director){
+            throw new NotFoundException('Director not found')
+        }
+        const existingMovie = await this.movieRepository.findByTitleYearAndDirector(title, releaseYear, directorId)
+        if(existingMovie && existingMovie.id !== id){
+            throw new ConflictException('Another movie with the same title, year and director already exists')
+        }
+        return this.movieRepository.updateMovie(id, title, description, releaseYear, genre, directorId)
+    }
+

@@ -34,10 +34,10 @@ describe('DirectorService',() => {
         }
         directorRepositoryMock.findByName.mockResolvedValue(null)
         directorRepositoryMock.createDirector.mockResolvedValue(directorMock)
-        const result = await directorService.createDirector('Eros')
+        const result = await directorService.createDirector(directorMock.name)
 
         expect(result).toEqual(directorMock)
-        expect(directorRepositoryMock.createDirector).toHaveBeenCalledWith('Eros')
+        expect(directorRepositoryMock.createDirector).toHaveBeenCalledWith(directorMock.name)
     })
 
     it('should throw BadRequestException if name is empty', async()=>{
@@ -51,10 +51,10 @@ describe('DirectorService',() => {
         }
         directorRepositoryMock.findByName.mockResolvedValue(existingDirector)
 
-        await expect(directorService.createDirector('Eros'))
+        await expect(directorService.createDirector(existingDirector.name))
             .rejects.toThrow(ConflictException)
 
-        expect(directorRepositoryMock.findByName).toHaveBeenCalledWith('Eros')
+        expect(directorRepositoryMock.findByName).toHaveBeenCalledWith(existingDirector.name)
     })
 
     it('should find all directors', async () =>{
@@ -81,7 +81,7 @@ describe('DirectorService',() => {
             name: 'Eros'
         }
         directorRepositoryMock.findDirectorById.mockResolvedValue(existingDirector)
-        const result = await directorService.findDirectorById('eros-id')
+        const result = await directorService.findDirectorById(existingDirector.id)
         expect(result).toEqual(existingDirector)
     })
 
@@ -111,7 +111,7 @@ describe('DirectorService',() => {
         directorRepositoryMock.findByName.mockResolvedValue(null)
         directorRepositoryMock.updateDirector.mockResolvedValue(updatedDirector)
 
-        const result = await directorService.updateDirector('eros-id', 'Eros Franklin')
+        const result = await directorService.updateDirector(updatedDirector.id, updatedDirector.name)
 
         expect(result).toEqual(updatedDirector)
     })
@@ -144,7 +144,7 @@ describe('DirectorService',() => {
         }
         directorRepositoryMock.findDirectorById.mockResolvedValue(anotherDirector)
         directorRepositoryMock.findByName.mockResolvedValue(existingDirector)
-        await expect(directorService.updateDirector('eros-id', 'Ares'))
+        await expect(directorService.updateDirector(anotherDirector.id, existingDirector.name))
             .rejects.toThrow(ConflictException)
     })
 
@@ -158,10 +158,10 @@ describe('DirectorService',() => {
         directorRepositoryMock.findMoviesByDirectorId.mockResolvedValue([])
         directorRepositoryMock.deleteDirector.mockResolvedValue(undefined)
 
-        const result = await directorService.deleteDirector('eros-id')
+        const result = await directorService.deleteDirector(existingDirector.id)
 
         expect(directorRepositoryMock.deleteDirector)
-            .toHaveBeenCalledWith('eros-id')
+            .toHaveBeenCalledWith(existingDirector.id)
 
         expect(result).toBeUndefined()
     })
@@ -178,7 +178,7 @@ describe('DirectorService',() => {
         directorRepositoryMock.findDirectorById.mockResolvedValue(existingDirector)
         directorRepositoryMock.findMoviesByDirectorId.mockResolvedValue(movies)
 
-        await expect(directorService.deleteDirector('eros-id'))
+        await expect(directorService.deleteDirector(existingDirector.id))
             .rejects.toThrow(ConflictException)
     })
 

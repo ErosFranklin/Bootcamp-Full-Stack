@@ -320,3 +320,30 @@ describe('MovieService',() => {
         )).rejects.toThrow(ConflictException)
     })
 
+    it('should delete a movie', async () =>{
+        const existingMovie = {
+            id: 'movie-1', 
+            title: 'Movie 1', 
+            releaseYear: 2021, 
+            genre: 'Action', 
+            directorId: 'director-id', 
+            description: ''
+        }
+        movieRepositoryMock.findMovieById.mockResolvedValue(existingMovie)
+        movieRepositoryMock.deleteMovie.mockResolvedValue(undefined)
+        await movieService.deleteMovie(existingMovie.id)
+        expect(movieRepositoryMock.deleteMovie).toHaveBeenCalledWith(existingMovie.id)
+    })
+
+    it('should throw NotFoundException if movie does not exist on delete', async ()=>{
+        movieRepositoryMock.findMovieById.mockResolvedValue(null)
+        await expect(movieService.deleteMovie('123'))
+            .rejects.toThrow(NotFoundException)
+    })
+
+    it('should throw BadRequestException if id is empty on delete', async () => {
+        movieRepositoryMock.findMovieById.mockResolvedValue(null)
+        await expect(movieService.deleteMovie(''))
+            .rejects.toThrow(BadRequestException)
+    })
+})

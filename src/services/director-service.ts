@@ -22,5 +22,16 @@ export default class DirectorService {
         }
         return this.directorRepository.findAllDirectors()
     }
+
+    async findDirectorById(id:string){
+        if(!id.trim() || !id){
+            throw new BadRequestException('ID is required')
+        }
+        const director = await this.directorRepository.findDirectorById(id)
+        if(!director){
+            throw new NotFoundException('Director not found')
+        }
+        return director
+    }
     }
 }

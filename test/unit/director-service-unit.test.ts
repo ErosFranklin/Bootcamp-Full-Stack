@@ -15,7 +15,7 @@ describe('DirectorService',() => {
     beforeEach(() => {
         jest.clearAllMocks()
         directorRepositoryMock = {
-            create: jest.fn(),
+            createDirector: jest.fn(),
             findByName: jest.fn(),
         }
         directorService = new DirectorService(directorRepositoryMock)
@@ -24,18 +24,18 @@ describe('DirectorService',() => {
 
     it('should create a director', async()=>{
         const directorMock = {
-            id: 'mock-id',
-            name: 'Mock Name Director'
+            id: 'eros-id',
+            name: 'Eros'
         }
         directorRepositoryMock.findByName.mockResolvedValue(null)
-        directorRepositoryMock.create.mockResolvedValue(directorMock)
-        const result = await directorService.create('Mock Name Director')
+        directorRepositoryMock.createDirector.mockResolvedValue(directorMock)
+        const result = await directorService.createDirector('Eros')
 
         expect(result).toEqual(directorMock)
-        expect(directorRepositoryMock.create).toHaveBeenCalledWith('Mock Name Director')
+        expect(directorRepositoryMock.createDirector).toHaveBeenCalledWith('Eros')
     })
 
     it('should throw BadRequestException if name is empty', async()=>{
-        await expect(directorService.create('')).rejects.toThrow(BadRequestException)
+        await expect(directorService.createDirector('')).rejects.toThrow(BadRequestException)
     })
 })

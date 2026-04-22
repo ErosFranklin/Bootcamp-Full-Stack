@@ -133,3 +133,51 @@ describe('MovieService',() => {
         expect(movieRepositoryMock.createMovie).toHaveBeenCalled()
     })
 
+    it('should find all movies', async () => {
+        const movies = [
+            { id: 'movie-1', title: 'Movie 1', releaseYear: 2021, genre: 'Action', directorId: 'director-id', description: '' },
+            { id: 'movie-2', title: 'Movie 2', releaseYear: 2022, genre: 'Terror', directorId: 'director-id', description: '' }
+        ]
+        movieRepositoryMock.findAllMovies.mockResolvedValue(movies)
+
+        const result = await movieService.findAllMovies()
+        expect(result).toEqual(movies)
+    })
+
+    it('should return empty array if no movies found', async () => {
+        movieRepositoryMock.findAllMovies.mockResolvedValue([])
+        const result = await movieService.findAllMovies()
+        expect(result).toEqual([])
+    })
+
+    it('should find movies by title', async () => {
+        const movies = [
+            { id: 'movie-1', title: 'Movie 1', releaseYear: 2021, genre: 'Action', directorId: 'director-id', description: '' }
+        ]
+        movieRepositoryMock.findAllMovies.mockResolvedValue(movies)
+
+        const result = await movieService.findAllMovies({ title: 'Movie 1' })
+        expect(result).toEqual(movies)
+    })
+    it('should find movies by genre', async () => {
+        const movies = [
+            { id: 'movie-1', title: 'Movie 1', releaseYear: 2021, genre: 'Action', directorId: 'director-id', description: '' }
+        ]
+        movieRepositoryMock.findAllMovies.mockResolvedValue(movies)
+
+        const result = await movieService.findAllMovies({ genre: 'Action' })
+        expect(result).toEqual(movies)
+    })
+    it('should find movies by releaseYear', async () => {
+        const movies = {
+            id: 'movie-1', title: 'Movie 1', releaseYear: 2021, genre: 'Action', directorId: 'director-id', description: ''
+        }
+        movieRepositoryMock.findAllMovies.mockResolvedValue([movies])
+        const result = await movieService.findAllMovies({ releaseYear: 2021 })
+        expect(result).toEqual([movies])
+    })
+    it('should return empty array if no movies found with filters', async () => {
+        movieRepositoryMock.findAllMovies.mockResolvedValue([])
+        const result = await movieService.findAllMovies()
+        expect(result).toEqual([])
+    })

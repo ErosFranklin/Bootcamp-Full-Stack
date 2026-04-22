@@ -20,6 +20,7 @@ describe('DirectorService',() => {
             findAllDirectors: jest.fn(), 
             findDirectorById: jest.fn(),
             updateDirector: jest.fn(),
+            findMoviesByDirectorId: jest.fn(),
             deleteDirector: jest.fn()
         }
         directorService = new DirectorService(directorRepositoryMock)
@@ -182,4 +183,43 @@ describe('DirectorService',() => {
             .rejects.toThrow(BadRequestException)
     })
 
+     it('should find movies by director id', async () =>{
+        const movies = [
+            { id: 'movie-1', title: 'Movie 1', releaseYear: 2021, genre: 'Action', directorId: 'eros-id', description: '' },
+            { id: 'movie-2', title: 'Movie 2', releaseYear: 2022, genre: 'Drama', directorId: 'eros-id', description: '' }
+        ]
+        directorRepositoryMock.findDirectorById.mockResolvedValue({ 
+            id: 'eros-id', 
+            name: 'Eros' 
+        })
+        directorRepositoryMock.findMoviesByDirectorId.mockResolvedValue(movies)
+
+        const result = await directorService.getDirectorMovies('eros-id')
+        expect(result).toEqual(movies)
+        expect(directorRepositoryMock.findMoviesByDirectorId).toHaveBeenCalledWith('eros-id')
+    })
+
+    it('should throw BadRequestException if id is empty when getting director movies', async () => {
+        directorRepositoryMock.findDirectorById.mockResolvedValue(null)
+        await expect(directorService.getDirectorMovies(''))
+            .rejects.toThrow(BadRequestException)
+    })
+
+    it('should throw NotFoundException if director does not exist when getting director movies', async () => {
+        directorRepositoryMock.findDirectorById.mockResolvedValue(null)
+        await expect(directorService.getDirectorMovies('123'))
+            .rejects.toThrow(NotFoundException)
+    })
+
+    it('should return empty array if no movies found for director', async () => {
+        directorRepositoryMock.findDirectorById.mockResolvedValue({
+            id: 'eros-id',
+            name: 'Eros'
+        })
+        directorRepositoryMock.findMoviesByDirectorId.mockResolvedValue([])
+
+        const result = await directorService.getDirectorMovies('eros-id')
+
+        expect(result).toEqual([])
+    })
 })

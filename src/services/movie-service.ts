@@ -67,3 +67,15 @@ export default class MovieService{
         return this.movieRepository.updateMovie(id, title, description, releaseYear, genre, directorId)
     }
 
+    async deleteMovie(id:string){
+        if(!id || !id.trim()){
+            throw new BadRequestException('Movie ID is required')
+        }
+        const movie = await this.movieRepository.findMovieById(id)
+        if(!movie){
+            throw new NotFoundException('Movie not found')
+        }
+        return this.movieRepository.deleteMovie(id)
+    }
+
+}

@@ -28,3 +28,12 @@ export default class MovieService{
 
         return this.movieRepository.createMovie(title, description, releaseYear, genre, directorId)
     }
+
+    async findAllMovies(filters?: {
+        title?: string
+        genre?: string
+        releaseYear?: number
+    }){
+        return this.movieRepository.findAllMovies(filters)
+    }
+

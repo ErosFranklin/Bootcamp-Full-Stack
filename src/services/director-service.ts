@@ -1,6 +1,7 @@
 import {ConflictException, BadRequestException, NotFoundException} from '../middlewares/http-exception.js'
 import type {DirectorRepository} from '../repositories/director-repository.js'
 
+
 export default class DirectorService {
     constructor(private directorRepository:DirectorRepository){}
     
@@ -17,9 +18,6 @@ export default class DirectorService {
     }
 
     async findAllDirectors(){
-        if(!this.directorRepository.findAllDirectors){
-            throw new NotFoundException('No directors found')
-        }
         return this.directorRepository.findAllDirectors()
     }
 
@@ -58,5 +56,29 @@ export default class DirectorService {
         return this.directorRepository.updateDirector(id, name)
     }
 
+    async deleteDirector(id:string){
+        if(!id.trim() || !id){
+            throw new BadRequestException('ID is required') 
+        }
+        const director = await this.directorRepository.findDirectorById(id)
+        if(!director){
+            throw new NotFoundException('Director not found')
+        }
+        const movies = await this.directorRepository.findMoviesByDirectorId(id)
+        if(movies.length > 0){
+            throw new ConflictException('Cannot delete director with movies')
+        }
+        return this.directorRepository.deleteDirector(id)
+    }
+
+     async getDirectorMovies(id:string){
+        if(!id.trim() || !id){
+            throw new BadRequestException('ID is required')
+        }
+        const director = await this.directorRepository.findDirectorById(id)
+        if(!director){
+            throw new NotFoundException('Director not found')
+        }
+        return this.directorRepository.findMoviesByDirectorId(id)
     }
 }

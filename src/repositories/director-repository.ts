@@ -1,4 +1,3 @@
-import type {Director} from '../generated/prisma/index.js'
 import type {Director, Movie} from '../generated/prisma/index.js'
 
 export interface DirectorRepository {

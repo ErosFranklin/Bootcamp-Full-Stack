@@ -15,5 +15,12 @@ export default class DirectorService {
 
         return this.directorRepository.createDirector(name)
     }
+
+    async findAllDirectors(){
+        if(!this.directorRepository.findAllDirectors){
+            throw new NotFoundException('No directors found')
+        }
+        return this.directorRepository.findAllDirectors()
+    }
     }
 }

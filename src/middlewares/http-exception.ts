@@ -37,6 +37,6 @@ export class ConflictException extends HttpException{
 
 export class InternalServerErrorException extends HttpException{
     constructor(){
-        super("InternalServerErrorException", 500, ["Ops, algo deu errado"])
+        super("InternalServerErrorException", 500, ["Ops, something went wrong"])
     }
 }

@@ -19,6 +19,7 @@ describe('DirectorService',() => {
             findByName: jest.fn(),
             findAllDirectors: jest.fn(), 
             findDirectorById: jest.fn(),
+            updateDirector: jest.fn(),
         }
         directorService = new DirectorService(directorRepositoryMock)
     
@@ -81,5 +82,56 @@ describe('DirectorService',() => {
         directorRepositoryMock.findDirectorById.mockResolvedValue(null)
         await expect(directorService.findDirectorById(''))
             .rejects.toThrow(BadRequestException)
+    })
+
+    it('should update a director', async () => {
+        const existingDirector = {
+            id: 'eros-id',
+            name: 'Eros'
+        }
+        const updatedDirector = {
+            id: 'eros-id',
+            name: 'Eros Franklin'
+        }
+
+        directorRepositoryMock.findDirectorById.mockResolvedValue(existingDirector)
+        directorRepositoryMock.findByName.mockResolvedValue(null)
+        directorRepositoryMock.updateDirector.mockResolvedValue(updatedDirector)
+
+        const result = await directorService.updateDirector('eros-id', 'Eros Franklin')
+
+        expect(result).toEqual(updatedDirector)
+    })
+    
+    it('should throw BadRequestException if id is empty on update', async () => {
+        await expect(directorService.updateDirector('', 'Eros Franklin'))
+            .rejects.toThrow(BadRequestException)
+    })
+
+    it('should throw BadRequestException if name is empty on update', async () => {
+        await expect(directorService.updateDirector('eros-id', ''))
+            .rejects.toThrow(BadRequestException)
+    })
+
+    it('should throw NotFoundException if director does not exist on update', async () => {
+        directorRepositoryMock.findDirectorById.mockResolvedValue(null)
+
+        await expect(directorService.updateDirector('123', 'Eros Franklin'))
+            .rejects.toThrow(NotFoundException)
+    })
+
+    it('should throw ConflictException if another director with same name exists on update', async () => {
+        const existingDirector = {
+            id: 'ares-id',
+            name: 'Ares'
+        }
+        const anotherDirector = {
+            id: 'eros-id',
+            name: 'Eros Franklin'
+        }
+        directorRepositoryMock.findDirectorById.mockResolvedValue(anotherDirector)
+        directorRepositoryMock.findByName.mockResolvedValue(existingDirector)
+        await expect(directorService.updateDirector('eros-id', 'Ares'))
+            .rejects.toThrow(ConflictException)
     })
 })

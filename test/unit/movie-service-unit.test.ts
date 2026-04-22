@@ -181,3 +181,28 @@ describe('MovieService',() => {
         const result = await movieService.findAllMovies()
         expect(result).toEqual([])
     })
+
+    it('should find movies by movie id', async () => {
+        const movieMock = {
+            id: 'movie-1', 
+            title: 'Movie 1', 
+            releaseYear: 2021, 
+            genre: 'Action', 
+            directorId: 'director-id', 
+            description: ''
+        }
+        movieRepositoryMock.findMovieById.mockResolvedValue(movieMock)
+        const result = await movieService.findMovieById('movie-1')
+        expect(result).toEqual(movieMock)
+    })
+    it('should throw NotFoundException if movie does not exist by id', async () => {
+        movieRepositoryMock.findMovieById.mockResolvedValue(null)
+        await expect(movieService.findMovieById('123'))
+            .rejects.toThrow(NotFoundException)
+    })
+    it('should throw BadRequestException if id movie is empty', async () => {
+        movieRepositoryMock.findMovieById.mockResolvedValue(null)
+
+        await expect(movieService.findMovieById(''))
+            .rejects.toThrow(BadRequestException)
+    })

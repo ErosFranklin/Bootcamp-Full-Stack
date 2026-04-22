@@ -7,4 +7,6 @@ export interface DirectorRepository {
   findAllDirectors(): Promise<Director[]>
   findDirectorById(id:string): Promise<Director | null>
   updateDirector(id:string, name:string): Promise<Director>
+  findMoviesByDirectorId(id:string): Promise<Movie[]>
+  deleteDirector(id:string): Promise<void>
 }

@@ -17,6 +17,7 @@ describe('DirectorService',() => {
         directorRepositoryMock = {
             createDirector: jest.fn(),
             findByName: jest.fn(),
+            findAllDirectors: jest.fn(), 
         }
         directorService = new DirectorService(directorRepositoryMock)
     
@@ -37,5 +38,25 @@ describe('DirectorService',() => {
 
     it('should throw BadRequestException if name is empty', async()=>{
         await expect(directorService.createDirector('')).rejects.toThrow(BadRequestException)
+    })
+
+    it('should throw ConflictException if director already exists', async()=>{
+        const existingDirector = {
+            id: 'eros-id',
+            name: 'Eros'
+        }
+        directorRepositoryMock.findByName.mockResolvedValue(existingDirector)
+        await expect(directorService.createDirector('Eros'))
+            .rejects.toThrow(ConflictException)
+    })
+
+    it('should find all directors', async () =>{
+        const directorsMock = [
+            {id: 'eros-id', name: 'Eros'},
+            {id: 'ares-id', name: 'Ares'}
+        ]
+        directorRepositoryMock.findAllDirectors.mockResolvedValue(directorsMock)
+        const result = await directorService.findAllDirectors()
+        expect(result).toEqual(directorsMock)
     })
 })

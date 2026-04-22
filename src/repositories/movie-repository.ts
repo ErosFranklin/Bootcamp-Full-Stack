@@ -5,3 +5,4 @@ export interface MovieRepository {
    findByTitleYearAndDirector(title:string, releaseYear:number, directorId:string): Promise<Movie | null>
    findAllMovies(filters?: { title?: string; genre?: string; releaseYear?: number }): Promise<Movie[]>
    findMovieById(id:string): Promise<Movie | null>
+   updateMovie(id:string, title:string, description:string, releaseYear:number, genre:string, directorId:string): Promise<Movie>

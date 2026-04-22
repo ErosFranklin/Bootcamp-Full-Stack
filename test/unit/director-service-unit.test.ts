@@ -50,8 +50,11 @@ describe('DirectorService',() => {
             name: 'Eros'
         }
         directorRepositoryMock.findByName.mockResolvedValue(existingDirector)
+
         await expect(directorService.createDirector('Eros'))
             .rejects.toThrow(ConflictException)
+
+        expect(directorRepositoryMock.findByName).toHaveBeenCalledWith('Eros')
     })
 
     it('should find all directors', async () =>{
@@ -62,6 +65,14 @@ describe('DirectorService',() => {
         directorRepositoryMock.findAllDirectors.mockResolvedValue(directorsMock)
         const result = await directorService.findAllDirectors()
         expect(result).toEqual(directorsMock)
+    })
+
+    it('should return empty array if no directors found', async () => {
+        directorRepositoryMock.findAllDirectors.mockResolvedValue([])
+
+        const result = await directorService.findAllDirectors()
+
+        expect(result).toEqual([])
     })
 
     it('should find director for id existing', async () =>{

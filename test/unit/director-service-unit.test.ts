@@ -20,6 +20,7 @@ describe('DirectorService',() => {
             findAllDirectors: jest.fn(), 
             findDirectorById: jest.fn(),
             updateDirector: jest.fn(),
+            deleteDirector: jest.fn()
         }
         directorService = new DirectorService(directorRepositoryMock)
     
@@ -134,4 +135,51 @@ describe('DirectorService',() => {
         await expect(directorService.updateDirector('eros-id', 'Ares'))
             .rejects.toThrow(ConflictException)
     })
+
+    it('should delete a director', async () => {
+        const existingDirector = {
+            id: 'eros-id',
+            name: 'Eros'
+        }
+
+        directorRepositoryMock.findDirectorById.mockResolvedValue(existingDirector)
+        directorRepositoryMock.findMoviesByDirectorId.mockResolvedValue([])
+        directorRepositoryMock.deleteDirector.mockResolvedValue(undefined)
+
+        const result = await directorService.deleteDirector('eros-id')
+
+        expect(directorRepositoryMock.deleteDirector)
+            .toHaveBeenCalledWith('eros-id')
+
+        expect(result).toBeUndefined()
+    })
+
+    it('should throw ConflictException if director has movies on delete', async () => {
+        const existingDirector = {
+            id: 'eros-id',
+            name: 'Eros'
+        }
+        const movies = [
+            { id: 'movie-1', title: 'Movie 1', releaseYear: 2021, genre: 'Action', directorId: 'eros-id', description: '' }
+        ]
+
+        directorRepositoryMock.findDirectorById.mockResolvedValue(existingDirector)
+        directorRepositoryMock.findMoviesByDirectorId.mockResolvedValue(movies)
+
+        await expect(directorService.deleteDirector('eros-id'))
+            .rejects.toThrow(ConflictException)
+    })
+
+    it('should throw NotFoundException if director does not exist on delete', async () => {
+        directorRepositoryMock.findDirectorById.mockResolvedValue(null)
+        await expect(directorService.deleteDirector('123'))
+            .rejects.toThrow(NotFoundException)
+    })
+
+    it('should throw BadRequestException if id is empty on delete', async () => {
+        directorRepositoryMock.findDirectorById.mockResolvedValue(null)
+        await expect(directorService.deleteDirector(''))
+            .rejects.toThrow(BadRequestException)
+    })
+
 })

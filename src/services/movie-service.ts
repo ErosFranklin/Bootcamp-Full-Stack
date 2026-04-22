@@ -1,0 +1,30 @@
+import {
+    BadRequestException,
+    ConflictException,
+    NotFoundException
+} from '../middlewares/http-exception.js'
+
+import type { MovieRepository } from '../repositories/movie-repository.js'
+import type { DirectorRepository } from '../repositories/director-repository.js'
+
+export default class MovieService{
+    constructor(
+        private movieRepository: MovieRepository,
+        private directorRepository: DirectorRepository
+    ){}
+
+    async createMovie(title:string, description:string, releaseYear:number, genre:string, directorId:string){
+        if(!directorId || !directorId.trim()){
+            throw new BadRequestException('Director ID is required')
+        }
+        const director = await this.directorRepository.findDirectorById(directorId)
+        if(!director){
+            throw new NotFoundException('Director not found')
+        }
+        const existingMovie = await this.movieRepository.findByTitleYearAndDirector(title, releaseYear, directorId)
+        if(existingMovie){
+            throw new ConflictException('Movie already exists for this director and year')
+        }
+
+        return this.movieRepository.createMovie(title, description, releaseYear, genre, directorId)
+    }

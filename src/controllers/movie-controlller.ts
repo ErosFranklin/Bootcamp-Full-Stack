@@ -13,3 +13,16 @@ export default class MovieController{
             next(error)
         }
     }
+    async findAllMovies(req: Request, res: Response, next: NextFunction){
+        try{
+            const filters = {
+                title: req.query.title as string,
+                genre: req.query.genre as string,
+                releaseYear: req.query.releaseYear ? Number(req.query.releaseYear) : undefined
+            }
+            const movies = await this.movieService.findAllMovies(filters)
+            res.status(200).json(movies)
+        }catch(error){
+            next(error)
+        }
+    }

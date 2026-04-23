@@ -1,0 +1,15 @@
+import type {Request, Response, NextFunction} from 'express'
+import directorService from '../services/director-service.js';
+
+export default class DirectorController{
+    constructor(private directorService:directorService){}  
+
+    async createDirector(req: Request, res: Response, next: NextFunction){
+        try{
+            const {name} = req.body
+            const newDirector = await this.directorService.createDirector(name)
+            res.status(201).json(newDirector)
+        }catch(error){
+            next(error)
+        }
+    }

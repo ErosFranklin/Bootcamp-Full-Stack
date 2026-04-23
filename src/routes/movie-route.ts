@@ -1,6 +1,6 @@
 import {Router} from 'express';
 import MovieController from '../controllers/movie-controller.js';
-import { validateCreateMovie } from '../middlewares/validation.js';
+import { validateCreateMovie, validateId } from '../middlewares/validation.js';
 import prisma from '../database/prisma.js';
 import PrismaMovieRepository from '../repositories/prisma-movie-repository.js';
 import PrismaDirectorRepository from '../repositories/prisma-director-repository.js';
@@ -14,8 +14,8 @@ const movieController = new MovieController(movieService)
 
 movieRouter.post('/', validateCreateMovie, (req, res, next) => movieController.createMovie(req, res, next))
 movieRouter.get('/', (req, res, next) => movieController.findAllMovies(req, res, next))
-movieRouter.get('/:id', (req, res, next) => movieController.findMovieById(req, res, next))
-movieRouter.put('/:id', validateCreateMovie, (req, res, next) => movieController.updateMovie(req, res, next))
-movieRouter.delete('/:id', (req, res, next) => movieController.deleteMovie(req, res, next))
+movieRouter.get('/:id', validateId, (req, res, next) => movieController.findMovieById(req, res, next))
+movieRouter.put('/:id', validateId, validateCreateMovie, (req, res, next) => movieController.updateMovie(req, res, next))
+movieRouter.delete('/:id', validateId, (req, res, next) => movieController.deleteMovie(req, res, next))
 
 export default movieRouter

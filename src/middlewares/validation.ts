@@ -13,3 +13,36 @@ export function validateCreateDirector(req: Request, res: Response, next: NextFu
     next();
 }
 
+export function validateCreateMovie(req: Request, res: Response, next: NextFunction):void{
+    const { title, releaseYear, genre, description, directorId } = req.body;
+    const releaseYearNumber = Number(releaseYear)
+    if (!title) {
+        res.status(400).json({ message: 'Title is required' });
+        return;
+    }
+    if (releaseYear === undefined || releaseYear === null || releaseYear === '') {
+        res.status(400).json({ message: 'Release year is required' })
+        return
+    }
+    if (!genre) {
+        res.status(400).json({ message: 'Genre is required' });
+        return;
+    }
+    if (!directorId) {
+        res.status(400).json({ message: 'Director ID is required' });
+        return;
+    }
+    if(description && description.length > 255){
+        res.status(400).json({ message: 'Description must be less than 255 characters' });
+        return;
+    }
+    if(isNaN(releaseYearNumber)){
+        res.status(400).json({ message: 'Release year must be a valid number' });
+        return;
+    }
+    if(releaseYearNumber < 1888 || releaseYearNumber > new Date().getFullYear()){
+        res.status(400).json({ message: 'Release year must be between 1888 and the current year' });
+        return;
+    }
+    next();
+}

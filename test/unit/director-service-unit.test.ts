@@ -86,7 +86,6 @@ describe('DirectorService',() => {
     })
     it('should throw BadRequestException if id is empty', async () => {
         directorRepositoryMock.findDirectorById.mockResolvedValue(null)
-        
         await expect(directorService.findDirectorById(''))
             .rejects.toThrow(BadRequestException)
     })
@@ -129,7 +128,7 @@ describe('DirectorService',() => {
             id: 'eros-id',
             name: 'Eros Franklin'
         }
-
+        
         directorRepositoryMock.findDirectorById.mockResolvedValue(anotherDirector)
         directorRepositoryMock.findByName.mockResolvedValue(existingDirector)
         await expect(directorService.updateDirector(anotherDirector.id, existingDirector.name))
@@ -161,7 +160,7 @@ describe('DirectorService',() => {
 
     it('should throw NotFoundException if director does not exist on delete', async () => {
         directorRepositoryMock.findDirectorById.mockResolvedValue(null)
-
+        
         await expect(directorService.deleteDirector('123'))
             .rejects.toThrow(NotFoundException)
     })

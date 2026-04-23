@@ -1,5 +1,5 @@
 import {Router} from 'express';
-import MovieController from '../controllers/movie-controlller.js';
+import MovieController from '../controllers/movie-controller.js';
 import { validateCreateMovie } from '../middlewares/validation.js';
 import prisma from '../database/prisma.js';
 import PrismaMovieRepository from '../repositories/prisma-movie-repository.js';

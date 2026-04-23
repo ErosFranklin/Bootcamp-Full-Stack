@@ -22,3 +22,12 @@ export default class DirectorController{
         }
     }
 
+    async findDirectorById(req: Request, res: Response, next: NextFunction){
+        try{
+            const id = req.params.id as string
+            const director = await this.directorService.findDirectorById(id)
+            res.status(200).json(director)
+        }catch(error){
+            next(error)
+        }
+    }

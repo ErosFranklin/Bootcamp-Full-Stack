@@ -52,3 +52,14 @@ export default class DirectorController{
         }
     }
 
+    async getDirectorMovies(req: Request, res: Response, next: NextFunction){
+        try{
+            const id = req.params.id as string
+            const movies = await this.directorService.getDirectorMovies(id)
+            res.status(200).json(movies)
+        }catch(error){
+            next(error)
+        }   
+    }
+
+}

@@ -9,6 +9,8 @@ services:
     depends_on:
       - db
     command: sh -c "npx prisma migrate deploy --schema=prisma/schema.prisma && npx tsx src/server.ts"
+    volumes:
+      - ./src/logger/logs_registers:/app/src/logger/logs_registers
 
   db:
     image: postgres:16

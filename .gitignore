@@ -4,3 +4,5 @@ coverage/
 .env
 dist/
 /src/generated/prisma
+src/logger/logs_registers/
+logs/

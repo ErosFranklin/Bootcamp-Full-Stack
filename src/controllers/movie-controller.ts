@@ -1,13 +1,14 @@
 import type {Request, Response, NextFunction} from 'express'
 import movieService from '../services/movie-service.js';
+import  type {CreateMovieDto, MovieFiltersDto, UpdateMovieDto} from '../models/movieDTO.js';
 
 export default class MovieController{
     constructor(private movieService:movieService){}
 
     async createMovie(req: Request, res: Response, next: NextFunction){
         try{
-            const { title, description, releaseYear, genre, directorId } = req.body
-            const newMovie = await this.movieService.createMovie(title, description, releaseYear, genre, directorId)
+            const dtoMovie = req.body as CreateMovieDto
+            const newMovie = await this.movieService.createMovie(dtoMovie.title, dtoMovie.description ?? '', dtoMovie.releaseYear, dtoMovie.genre, dtoMovie.directorId)
             res.status(201).json(newMovie)
         }catch(error){
             next(error)
@@ -15,9 +16,9 @@ export default class MovieController{
     }
     async findAllMovies(req: Request, res: Response, next: NextFunction){
         try{
-            const filters = {
-                title: req.query.title as string,
-                genre: req.query.genre as string,
+           const filters: MovieFiltersDto = {
+                title: req.query.title as string | undefined,
+                genre: req.query.genre as string | undefined,
                 releaseYear: req.query.releaseYear ? Number(req.query.releaseYear) : undefined
             }
             const movies = await this.movieService.findAllMovies(filters)
@@ -40,8 +41,8 @@ export default class MovieController{
     async updateMovie(req: Request, res: Response, next: NextFunction){
         try{
             const id = req.params.id as string
-            const { title, description, releaseYear, genre, directorId } = req.body
-            const movieUpdated = await this.movieService.updateMovie(id, title, description, releaseYear, genre, directorId)
+            const dtoMovie = req.body as UpdateMovieDto
+            const movieUpdated = await this.movieService.updateMovie(id, dtoMovie.title, dtoMovie.description ?? '', dtoMovie.releaseYear, dtoMovie.genre, dtoMovie.directorId)
             res.status(200).json(movieUpdated)
         }catch(error){
             next(error)

@@ -1,13 +1,14 @@
 import type {Request, Response, NextFunction} from 'express'
 import directorService from '../services/director-service.js';
+import type { CreateDirectorDto, UpdateDirectorDto } from '../models/directorDTO.js';
 
 export default class DirectorController{
     constructor(private directorService:directorService){}  
 
     async createDirector(req: Request, res: Response, next: NextFunction){
         try{
-            const {name} = req.body
-            const newDirector = await this.directorService.createDirector(name)
+            const dtoDirector = req.body as CreateDirectorDto
+            const newDirector = await this.directorService.createDirector(dtoDirector.name)
             res.status(201).json(newDirector)
         }catch(error){
             next(error)
@@ -34,8 +35,8 @@ export default class DirectorController{
     async updateDirector(req: Request, res: Response, next: NextFunction){
         try{
             const id = req.params.id as string
-            const {name} = req.body
-            const updatedDirector = await this.directorService.updateDirector(id, name)
+            const dtoDirector = req.body as UpdateDirectorDto
+            const updatedDirector = await this.directorService.updateDirector(id, dtoDirector.name)
             res.status(200).json(updatedDirector)
         }catch(error){
             next(error)

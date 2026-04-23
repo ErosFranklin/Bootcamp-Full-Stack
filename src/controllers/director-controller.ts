@@ -31,3 +31,14 @@ export default class DirectorController{
             next(error)
         }
     }
+    async updateDirector(req: Request, res: Response, next: NextFunction){
+        try{
+            const id = req.params.id as string
+            const {name} = req.body
+            const updatedDirector = await this.directorService.updateDirector(id, name)
+            res.status(200).json(updatedDirector)
+        }catch(error){
+            next(error)
+        }
+    }
+

@@ -1,42 +1,39 @@
 export class HttpException extends Error{
     constructor(
         message: string,
-        public statusCode: number,
-        public errors: string[]=[]
+        public statusCode: number
     ){
         super(message)
-        this.name = "HttpException"
+        this.name = this.constructor.name
     }
 
     toJson() {
         return {
-            message: this.message,
-            statusCode: this.statusCode,
-            errors: this.errors
+            error: this.message
         }
     }
 }
 
 export class BadRequestException extends HttpException{
-    constructor(...errors:string[]){
-        super("BadRequestException", 400, errors)
+    constructor(message:string){
+        super(message, 400)
     }
 }
 
 export class NotFoundException extends HttpException{
-    constructor(...errors:string[]){
-        super("NotFoundException", 404, errors)
+    constructor(message:string){
+        super(message, 404)
     }
 }
 
 export class ConflictException extends HttpException{
-    constructor(...errors:string[]){
-        super("ConflictException", 409, errors)
+    constructor(message:string){
+        super(message, 409)
     }
 }
 
 export class InternalServerErrorException extends HttpException{
     constructor(){
-        super("InternalServerErrorException", 500, ["Ops, something went wrong"])
+        super("Internal Server Error", 500)
     }
 }

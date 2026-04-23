@@ -8,6 +8,7 @@ export const errorMiddleware = (err:unknown, _req:Request, res:Response, _next:N
     if(err instanceof HttpException){
         return res.status(err.statusCode).json(err.toJson())
     }
-    const errorResponse = new InternalServerErrorException().toJson()
-    return res.status(errorResponse.statusCode).json(errorResponse)
+    const internalError = new InternalServerErrorException()
+    return res.status(internalError.statusCode).json(internalError.toJson())
+
 }

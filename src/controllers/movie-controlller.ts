@@ -37,3 +37,14 @@ export default class MovieController{
         }
     }
 
+    async updateMovie(req: Request, res: Response, next: NextFunction){
+        try{
+            const id = req.params.id as string
+            const { title, description, releaseYear, genre, directorId } = req.body
+            const movieUpdated = await this.movieService.updateMovie(id, title, description, releaseYear, genre, directorId)
+            res.status(200).json(movieUpdated)
+        }catch(error){
+            next(error)
+        }
+    }
+

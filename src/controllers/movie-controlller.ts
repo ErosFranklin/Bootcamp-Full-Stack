@@ -26,3 +26,14 @@ export default class MovieController{
             next(error)
         }
     }
+
+    async findMovieById(req: Request, res: Response, next: NextFunction){
+        try{
+            const id = req.params.id as string
+            const movie = await this.movieService.findMovieById(id)
+            res.status(200).json(movie)
+        }catch(error){
+            next(error)
+        }
+    }
+

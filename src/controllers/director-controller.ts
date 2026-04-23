@@ -13,3 +13,12 @@ export default class DirectorController{
             next(error)
         }
     }
+    async findAllDirectors(_req: Request, res: Response, next: NextFunction){
+        try{
+            const directors = await this.directorService.findAllDirectors()
+            res.status(200).json(directors)
+        }catch(error){
+            next(error)
+        }
+    }
+

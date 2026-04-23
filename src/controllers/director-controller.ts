@@ -42,3 +42,13 @@ export default class DirectorController{
         }
     }
 
+    async deleteDirector(req: Request, res: Response, next: NextFunction){ 
+        try{
+            const id = req.params.id as string
+            await this.directorService.deleteDirector(id)
+            res.status(200).json({message:'Director deleted sucessfully'})
+        }catch(error){
+            next(error)
+        }
+    }
+

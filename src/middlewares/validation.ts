@@ -1,5 +1,14 @@
 import type { Request, Response, NextFunction } from 'express';
 
+export function validateId(req: Request, res: Response, next: NextFunction): void {
+    const id = req.params.id as string;
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if (!id || !uuidRegex.test(id)) {
+        res.status(400).json({ message: 'Invalid ID format' });
+        return;
+    }
+    next();
+}
 export function validateCreateDirector(req: Request, res: Response, next: NextFunction):void{
     const { name } = req.body;
     if (!name) {

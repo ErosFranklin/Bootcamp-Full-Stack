@@ -1,0 +1,233 @@
+{
+  "info": {
+    "_postman_id": "9970fb24-a7be-4baf-98fb-ce7f1591dc72",
+    "name": "API Movies",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40443345"
+  },
+  "item": [
+    {
+      "name": "Post Director",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Eros Franklin\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/directors",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "directors"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Put Director",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"BumblebeeFF\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/directors/a75985ce-71ec-4975-a2a3-baef425563ec",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "directors",
+            "a75985ce-71ec-4975-a2a3-baef425563ec"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Post Movie",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"Transformers\",\r\n    \"description\": \"Transformers defeat Decepticons\",\r\n    \"releaseYear\": 2007,\r\n    \"genre\": \"action\",\r\n    \"directorId\": \"76f5b678-9144-4ada-84c9-fb781dd85e86\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/movies",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "movies"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Put Movie",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"Transformers I\",\r\n    \"description\": \"Transformers defeat Decepticons\",\r\n    \"releaseYear\": 2007,\r\n    \"genre\": \"action\",\r\n    \"directorId\": \"76f5b678-9144-4ada-84c9-fb781dd85e86\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/movies/ec832deb-37ee-4c8b-8871-9c57eb0bf88e",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "movies",
+            "ec832deb-37ee-4c8b-8871-9c57eb0bf88e"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Movies to directorId",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Get Movies to Title",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"Transformers I\",\r\n    \"description\": \"Transformers defeat Decepticons\",\r\n    \"releaseYear\": 2007,\r\n    \"genre\": \"action\",\r\n    \"directorId\": \"76f5b678-9144-4ada-84c9-fb781dd85e86\"\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/movies?title=Transformers I",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "movies"
+          ],
+          "query": [
+            {
+              "key": "title",
+              "value": "Transformers I",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Movies to Genre",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/movies?genre=action",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "movies"
+          ],
+          "query": [
+            {
+              "key": "genre",
+              "value": "action"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Movies to Year",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/movies?releaseYear=2007",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "movies"
+          ],
+          "query": [
+            {
+              "key": "releaseYear",
+              "value": "2007",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}

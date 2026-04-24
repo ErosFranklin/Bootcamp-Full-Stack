@@ -10,6 +10,7 @@ const config: Config = {
   transform: {
     "^.+\.ts$": ["ts-jest", { useESM: true, tsconfig: "tsconfig.test.json" }],
   },
+  setupFiles: ["./test/setup.ts"],
 };
 
 export default config;
